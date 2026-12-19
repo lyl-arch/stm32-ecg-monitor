@@ -1,0 +1,195 @@
+{
+  "geometry_clearance_checks": 127,
+  "slices": [
+    {
+      "project": "01_免胶K_先打底壳_P2S.3mf",
+      "sha256": "b2c5d9d412eb2a806d86b078c5d48b661c7ea3c2335a3a52d1033dc667db7579",
+      "header": [
+        "; HEADER_BLOCK_START",
+        "; BambuStudio 02.08.02.61",
+        "; model printing time: 1h 49m 7s; total estimated time: 1h 49m 27s",
+        "; total layer number: 206",
+        "; total filament length [mm] : 29879.61",
+        "; total filament volume [cm^3] : 71868.88",
+        "; total filament weight [g] : 90.55",
+        "; filament_density: 1.26",
+        "; filament_diameter: 1.75"
+      ],
+      "objects": [
+        {
+          "bbox": {
+            "depth": 96.0,
+            "height": 49.5,
+            "width": 188.0,
+            "x": 34.0,
+            "y": 80.0,
+            "z": 0.0
+          },
+          "id": 5,
+          "name": "01 Base",
+          "triangle_count": 1842
+        }
+      ],
+      "seconds": 6567.4833984375,
+      "grams": 90.55479431152344,
+      "warnings": ""
+    },
+    {
+      "project": "02_免胶K_面盖按键及套环_P2S.3mf",
+      "sha256": "4377fab968c39c40a0e8962a9c249e54416c27b6ee9a2cd6c2ba7441d40f235c",
+      "header": [
+        "; HEADER_BLOCK_START",
+        "; BambuStudio 02.08.02.61",
+        "; model printing time: 3h 9m 14s; total estimated time: 3h 9m 34s",
+        "; total layer number: 196",
+        "; total filament length [mm] : 45090.02",
+        "; total filament volume [cm^3] : 108454.21",
+        "; total filament weight [g] : 136.65",
+        "; model label id: 4,8,12,16,20",
+        "; object max height: 47.00,10.28,6.20,10.28,6.20"
+      ],
+      "objects": [
+        {
+          "bbox": {
+            "depth": 96.0,
+            "height": 47.0,
+            "width": 188.0,
+            "x": 34.0,
+            "y": 131.0,
+            "z": 0.0
+          },
+          "id": 5,
+          "name": "02 Lid face down",
+          "triangle_count": 9438
+        },
+        {
+          "bbox": {
+            "depth": 9.399999618530273,
+            "height": 6.199999809265137,
+            "width": 9.399999618530273,
+            "x": 210.0,
+            "y": 78.0,
+            "z": -4.632568550988481e-09
+          },
+          "id": 9,
+          "name": "03 Mode key",
+          "triangle_count": 380
+        },
+        {
+          "bbox": {
+            "depth": 16.0,
+            "height": 6.199999809265137,
+            "width": 18.0,
+            "x": 205.0,
+            "y": 46.0,
+            "z": -4.632568550988481e-09
+          },
+          "id": 13,
+          "name": "04 Switch cradle",
+          "triangle_count": 268
+        },
+        {
+          "bbox": {
+            "depth": 103.30000305175781,
+            "height": 10.399999618530273,
+            "width": 67.1500015258789,
+            "x": 34.0,
+            "y": 14.0,
+            "z": 7.34862837248329e-10
+          },
+          "id": 17,
+          "name": "05 Left collar",
+          "triangle_count": 560
+        },
+        {
+          "bbox": {
+            "depth": 103.30000305175781,
+            "height": 10.399999618530273,
+            "width": 67.1500015258789,
+            "x": 120.0,
+            "y": 14.0,
+            "z": 7.34862837248329e-10
+          },
+          "id": 21,
+          "name": "06 Right collar",
+          "triangle_count": 560
+        }
+      ],
+      "seconds": 11374.0078125,
+      "grams": 136.6522979736328,
+      "warnings": ""
+    },
+    {
+      "project": "01B_免胶K_试屏幕孔和按键_P2S.3mf",
+      "sha256": "8ba3f738952743e58039d1b4de83cb38ebdd6ab11f4aac06291d6820b664bb2a",
+      "header": [
+        "; HEADER_BLOCK_START",
+        "; BambuStudio 02.08.02.61",
+        "; model printing time: 23m 15s; total estimated time: 23m 34s",
+        "; total layer number: 76",
+        "; total filament length [mm] : 3339.62",
+        "; total filament volume [cm^3] : 8032.73",
+        "; total filament weight [g] : 10.12",
+        "; model label id: 4,8,12,16",
+        "; object max height: 6.20,6.20,7.64,18.20"
+      ],
+      "objects": [
+        {
+          "bbox": {
+            "depth": 46.0,
+            "height": 7.599999904632568,
+            "width": 65.0,
+            "x": 65.0,
+            "y": 110.0,
+            "z": -2.3162840534496354e-09
+          },
+          "id": 5,
+          "name": "LCD fit 1to1",
+          "triangle_count": 2336
+        },
+        {
+          "bbox": {
+            "depth": 25.5,
+            "height": 18.200000762939453,
+            "width": 32.0,
+            "x": 145.0,
+            "y": 118.0,
+            "z": -1.469725674496658e-09
+          },
+          "id": 9,
+          "name": "Key fit 1to1",
+          "triangle_count": 312
+        },
+        {
+          "bbox": {
+            "depth": 9.399999618530273,
+            "height": 6.199999809265137,
+            "width": 9.399999618530273,
+            "x": 155.0,
+            "y": 92.0,
+            "z": -4.632568550988481e-09
+          },
+          "id": 13,
+          "name": "Mode key",
+          "triangle_count": 380
+        },
+        {
+          "bbox": {
+            "depth": 16.0,
+            "height": 6.199999809265137,
+            "width": 18.0,
+            "x": 116.0,
+            "y": 82.0,
+            "z": -4.632568550988481e-09
+          },
+          "id": 17,
+          "name": "Switch cradle",
+          "triangle_count": 268
+        }
+      ],
+      "seconds": 1414.9088134765625,
+      "grams": 10.121235847473145,
+      "warnings": ""
+    }
+  ]
+}

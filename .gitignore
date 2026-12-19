@@ -1,0 +1,29 @@
+﻿# 构建产物
+firmware/**/Objects*/
+firmware/**/Listings*/
+firmware/**/Debug*/
+firmware/**/*.o
+firmware/**/*.d
+firmware/**/*.crf
+firmware/**/*.axf
+firmware/**/*.htm
+firmware/**/*.lnp
+firmware/**/*.dep
+firmware/**/*.bak
+firmware/**/*.map
+firmware/**/*.uvguix.*
+firmware/**/*.iex
+firmware/**/*.sct
+firmware/**/*.feedbak
+# Python
+__pycache__/
+*.pyc
+# 编辑器
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+# 临时
+tmp/
+*.log

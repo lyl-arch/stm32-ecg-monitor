@@ -1,0 +1,19 @@
+Assembled STL bounds in mm (0.0, 0.0, 0.0, 188.0, 96.0, 49.5) (0.0, 0.0, 13.399999999999999, 188.0, 96.0, 60.4) (0.0, -3.5500000000000003, -3.0999999999999943, 7.199999809265137, 99.5499984741211, 65.15)
+X positions from outer edge, mm 3.7949999999999995 10.995
+end 0 offset 0 0 0 collision with lid mm^3 0.0
+end 0 offset 0.4 0.2 -0.15 collision with lid mm^3 0.0
+end 0 offset -0.4 -0.2 -0.15 collision with lid mm^3 0.0
+end 0 offset 0 0 -0.24 collision with lid mm^3 0.0
+Hard stop check at 1 mm shift, positive volume means blocked 0 -1.0 8.412
+Hard stop check at 1 mm shift, positive volume means blocked 0 1.0 8.412
+Raised top sweep clear at 0.5 mm steps for end 0
+end 1 offset 0 0 0 collision with lid mm^3 0.0
+end 1 offset 0.4 0.2 -0.15 collision with lid mm^3 0.0
+end 1 offset -0.4 -0.2 -0.15 collision with lid mm^3 0.0
+end 1 offset 0 0 -0.24 collision with lid mm^3 0.0
+Hard stop check at 1 mm shift, positive volume means blocked 1 -1.0 8.412
+Hard stop check at 1 mm shift, positive volume means blocked 1 1.0 8.412
+Raised top sweep clear at 0.5 mm steps for end 1
+Screen fastener seat margin in X 11.455
+UART opening margin in X 4.60499999999999
+Passed in CAD only. Test physical retention and removal by hand.

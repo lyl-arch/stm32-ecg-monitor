@@ -1,0 +1,11 @@
+{
+  "source": "https://github.com/sparkfun/AD8232_Heart_Rate_Monitor",
+  "schematic_pcb_net_differences": [],
+  "pad_net_count": 91,
+  "unrouted_layer19": 0,
+  "elements": 35,
+  "source_hash": {
+    "AD8232_ECG.brd": "1d562046c53a735c0c2e647393af2aff8d5aff4fab66636e9b49448fbac835ea",
+    "AD8232_ECG.sch": "9c48a198432c0007dd06dd94a9ef7a58f0b1bffbeb83b88c644d9da4b2f16aad"
+  }
+}
