@@ -21,7 +21,7 @@
 
 #define WAVE_Y0      32
 #define WAVE_H       96
-#define COL_PER_SEC  100
+#define COL_PER_SEC  71          /* 160 列 × 7 采样 = 1120 采样 ≈ 2.24 s/屏（要求 ≥2 s） */
 #define WAVE_FS      1300.0f          /* 波形满量程 ±500 计数 */
 
 #define REFRACT      125            /* 250 ms，上限 240 bpm */            /* 400 ms，上限 150 bpm */
@@ -392,9 +392,13 @@ static void render_big(void) {
 static void hr_autocorr(void) {
     float cmax = -1e30f, e0 = 0.0f;
     int lag, i, best = 0;
+    /* 质量门控：导联脱落或信号过弱时不出心率，避免悬空/噪声被误报成心跳 */
+    if ((lo_disp & 3) != 0 || sqrtf(rms_acc) < RMS_MIN) {
+        g_valid = 0; g_hr_x10 = -1; hr_smooth = 0.0f; return;
+    }
     for (i = 0; i < HR_N; i += 16) e0 += (float)hr_buf[i] * (float)hr_buf[i];
     e0 *= (16.0f / (float)HR_N);
-    if (e0 < 400.0f) { g_valid = 0; return; }
+    if (e0 < 400.0f) { g_valid = 0; g_hr_x10 = -1; hr_smooth = 0.0f; return; }
     for (lag = 250; lag <= 600; lag += 4) {
         float acc = 0.0f;
         int n = 0;
@@ -405,9 +409,9 @@ static void hr_autocorr(void) {
         acc = (n > 0) ? acc / (float)n : 0.0f;
         if (acc > cmax) { cmax = acc; best = lag; }
     }
-    if (!best || cmax < 0.12f * e0) { g_valid = 0; return; }
+    if (!best || cmax < 0.12f * e0) { g_valid = 0; g_hr_x10 = -1; hr_smooth = 0.0f; return; }
     float bpm = 60000.0f / ((float)best * 2.0f);
-    if (bpm < 50.0f || bpm > 120.0f) { g_valid = 0; return; }
+    if (bpm < 50.0f || bpm > 120.0f) { g_valid = 0; g_hr_x10 = -1; hr_smooth = 0.0f; return; }
     if (hr_smooth <= 0.0f) hr_smooth = bpm;
     else hr_smooth = hr_smooth * 0.9f + bpm * 0.1f;   /* 强平滑，抑制跳动 */
     g_hr_x10 = (int32_t)(hr_smooth * 10.0f);
@@ -570,7 +574,7 @@ static void handle_block(const volatile uint16_t *buf, uint16_t n) {
         if (v < col_min) col_min = v;
         if (v > col_max) col_max = v;
         samp_n++;
-        if (++col_samples >= 5) {
+        if (++col_samples >= 7) {   /* 每列 7 采样 → 整屏 2.24 s */
             /* 暂停或大数字布局时不画波形，否则会把数字一列列盖掉 */
             if (!g_state && g_layout == 0) draw_column();
             col_min = 4095; col_max = 0; col_samples = 0;
@@ -680,6 +684,7 @@ int main(void) {
 
     }
 }
+
 
 
 

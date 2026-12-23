@@ -1,4 +1,4 @@
-﻿# 简易单通道心电图测试装置
+# 简易单通道心电图测试装置
 
 基于 **STM32F103C8T6 + AD8232 + ST7735S 1.8" TFT** 的单通道心电采集、显示与心率计算装置。
 课程项目，三人小组，总预算约 300 元。
@@ -26,6 +26,9 @@
 ├─ docs/                      设计文档与验证记录
 │  ├─ 总体设计文档.docx
 │  ├─ 详细设计文档_RevC.docx
+│  ├─ 调测记录.md             全过程测试数据与问题修复
+│  ├─ 项目总结.md             完成情况、验证结果、遗留问题
+│  ├─ 验收指标对照表.md        逐项核对验收指标
 │  └─ 验证记录/               固件、协议、自测、液晶、心率验证
 ├─ firmware/                  Keil MDK 工程（STM32F103C8T6）
 │  ├─ main_v1.c               正式固件单文件版（与 app/feasibility_main.c 一致）
@@ -38,7 +41,7 @@
 ├─ enclosure/                 3D 打印外壳
 │  ├─ K_免胶开盖/             最终版：免胶开盖外壳 + 套环 + 装配说明
 │  └─ RevE_后出线/            早期版本：后出线卡扣外壳
-├─ tools/                     串口波形分析脚本
+├─ tools/                     串口波形分析脚本 + PC 端滚动显示工具
 └─ captures/                  样例采集数据（.bin）
 ```
 
@@ -102,11 +105,13 @@
 ```
 PA0 ADC (500 Hz, TIM3 + DMA 双缓冲 40 点)
   → 50 Hz 陷波 → 5 Hz 高通 → 20 Hz 低通（二阶 biquad）
-  → 绝对值检峰（用于峰值计数）/ 自相关（4 s 窗，0.5–1.2 s 滞后）
-  → RR / 心率（×10 定点），质量门控：RMS、RR 离散度、心率范围
-  → LCD：波形自动量程 + 状态栏 + 心率（波形/大数字两布局）
+  → 导联/RMS 质量门控 → 自相关心率（4 s 窗，0.5–1.2 s 滞后）
+  → LCD：擦拭条式列刷新（2.24 s/屏）+ 状态栏 + 心率（波形/大数字两布局）
   → USART1：10 字节帧
 ```
+
+质量门控：导联脱落（LO+ 或 LO− 为高，200 ms 消抖）或带通 RMS < 15 时，
+心率输出无效（显示 `HR ---`），不会把悬空噪声误报成心跳。
 
 ### 串口帧格式（10 字节）
 
@@ -191,13 +196,27 @@ PA0 ADC (500 Hz, TIM3 + DMA 双缓冲 40 点)
 
 ## 工具
 
-`tools/` 下的 Python 脚本可解析串口抓包：
+`tools/` 下的 Python 脚本：
+
+| 文件 | 用途 |
+|---|---|
+| `ecg_viewer.py` | **PC 端实时滚动显示**：2 s 窗口向左滚动、暂停/恢复、R 峰标记、瞬时心率 |
+| `analyze_wave.py` | 抓包统计：饱和比例、主导频率、峰间隔、LO 变化 |
+| `plot_wave.py` | 把抓包画成波形图 |
+| `parse_serial.py` | 按协议拆帧并给出内容判断 |
 
 ```powershell
+# 实时串口（需 pyserial）
+python tools/ecg_viewer.py --port COM9
+# 离线回放
+python tools/ecg_viewer.py captures/serial_final_check.bin --replay
+# 无界面自检
+python tools/ecg_viewer.py captures/serial_final_check.bin
+# 分析
 python tools/analyze_wave.py captures/serial_final_check.bin
 ```
 
-依赖：Python 3 + numpy（`plot_wave.py` 需要 Pillow）。脚本需要 `ecg_tool.py`（PC 端参考算法），默认从仓库根目录读取；也可用环境变量 `ECG_TOOL` 指定路径。
+依赖：Python 3 + numpy（`plot_wave.py` 需要 Pillow）。分析脚本需要 `ecg_tool.py`（PC 端参考算法），默认从仓库根目录读取；也可用环境变量 `ECG_TOOL` 指定路径。
 
 ---
 
