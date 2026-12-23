@@ -286,6 +286,7 @@ void DMA1_Channel1_IRQHandler(void) {
 static uint8_t  col_x;
 static int16_t  col_min, col_max;
 static uint32_t col_samples;
+static uint8_t  col_peak;      /* 本列内检到 R 峰 */
 static uint32_t last_col_ms;
 
 static uint16_t ymap(int16_t v) {
@@ -300,7 +301,11 @@ static void draw_column(void) {
     uint16_t a = ymap(col_max), b = ymap(col_min);
     if (a > b) { uint16_t t = a; a = b; b = t; }
     lcd_window(col_x, y0, col_x, y1);
-    for (uint16_t y = y0; y <= y1; y++) lcd_word((y >= a && y <= b) ? C_GREEN : C_BLACK);
+    for (uint16_t y = y0; y <= y1; y++) {
+        uint16_t c = (y >= a && y <= b) ? C_GREEN : C_BLACK;
+        if (col_peak && y < y0 + 4) c = C_RED;   /* 列顶红色刻度：标记 R 峰 */
+        lcd_word(c);
+    }
     col_x++;
     g_cols++;
     if (col_x >= LCD_W) col_x = 0;
@@ -560,7 +565,7 @@ static void handle_block(const volatile uint16_t *buf, uint16_t n) {
         int hit = ecg_sample(raw);
         uint32_t used = DWT->CYCCNT - t0;
         if (used > g_cyc_max) g_cyc_max = used;
-        if (hit) g_peaks++;
+        if (hit) { g_peaks++; col_peak = 1; }
 
         g_bp = (int32_t)last_bp;
         { float ab = last_bp < 0 ? -last_bp : last_bp;
@@ -577,7 +582,7 @@ static void handle_block(const volatile uint16_t *buf, uint16_t n) {
         if (++col_samples >= 7) {   /* 每列 7 采样 → 整屏 2.24 s */
             /* 暂停或大数字布局时不画波形，否则会把数字一列列盖掉 */
             if (!g_state && g_layout == 0) draw_column();
-            col_min = 4095; col_max = 0; col_samples = 0;
+            col_min = 4095; col_max = 0; col_samples = 0; col_peak = 0;
         }
     }
 }
@@ -596,7 +601,7 @@ int main(void) {
     for (int i = 0; i < MWI_N; i++) mwi_buf[i] = 0.0f;
     run_max = 0.0f; rms_acc = 0.0f; bp_prev = 0.0f; last_bp = 0.0f;
     last_peak = 0; have_prev = 0; rr_cnt = 0; samp_n = 0;
-    col_x = 0; col_min = 4095; col_max = 0; col_samples = 0;
+    col_x = 0; col_min = 4095; col_max = 0; col_samples = 0; col_peak = 0;
     status_bits = 0; g_state = 0; g_layout = 0;
 
     build_text();
@@ -676,7 +681,7 @@ int main(void) {
             } else {
                 lcd_fill(0, 0, LCD_W - 1, LCD_H - 1, C_BLACK);
                 col_x = 0;
-                col_min = 4095; col_max = 0; col_samples = 0;
+                col_min = 4095; col_max = 0; col_samples = 0; col_peak = 0;
                 render_text_band();
                 commit_text();
             }
@@ -684,6 +689,7 @@ int main(void) {
 
     }
 }
+
 
 
 
