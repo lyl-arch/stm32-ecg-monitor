@@ -146,9 +146,13 @@ def run_gui(port=None, replay=None):
                 y = h * (1 - (v - lo) / (hi - lo))
                 pts.extend((x0 + i * xscale, y))
             canvas.create_line(*pts, fill='#62f2a0', width=1)
-            for p in state['peaks']:
-                canvas.create_line(x0 + p * xscale, 0, x0 + p * xscale, h,
-                                   fill='#ff5555', width=1)
+            # 红线：把峰序号换算到当前窗口内的位置（随波形一起左滚）
+            base = state['idx'] - (n - 1)
+            for p in list(state['peaks']):
+                if p < base:
+                    continue                       # 已滚出窗口
+                x = x0 + (p - base) * xscale
+                canvas.create_line(x, 0, x, h, fill='#ff5555', width=1)
         hr = state['hr']
         txt = (f"帧 {state['parser'].frames}  "
                f"HR {('%.1f' % hr) if hr else '---'}  "
