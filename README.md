@@ -13,7 +13,9 @@
 
 | 实拍/波形 | 外壳 |
 |---|---|
-| ![波形](docs/images/waveform_still.png) | ![装配](enclosure/K_免胶开盖/03_开合示意.png) |
+| ![波形](docs/images/waveform_still.png) | ![装配](enclosure/K_免胶开盖/03_开合示意.png) | |
+
+![装壳实拍](docs/images/enclosure_assembled.jpg)
 
 > 图片路径以仓库实际文件为准，若未包含图片请参考 `docs/` 下的文档。
 
@@ -224,5 +226,6 @@ python tools/analyze_wave.py captures/serial_final_check.bin
 ## 许可
 
 课程项目代码，仅供学习参考。`firmware/libraries/` 下为 ST 官方 CMSIS / StdPeriph 库，遵循其各自许可。
+
 
 
