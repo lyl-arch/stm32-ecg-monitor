@@ -220,14 +220,41 @@ def selftest(path):
     return 0 if p.bad == 0 else 1
 
 
+def autodetect_port():
+    """自动找 CP210x 串口"""
+    try:
+        from serial.tools import list_ports
+    except Exception:
+        return None
+    for p in list_ports.comports():
+        desc = (p.description or '') + ' ' + (p.manufacturer or '')
+        if 'CP210' in desc or 'Silicon' in desc:
+            return p.device
+    return None
+
+
 if __name__ == '__main__':
     ap = argparse.ArgumentParser()
     ap.add_argument('file', nargs='?', help='离线回放的 .bin 抓包')
     ap.add_argument('--port', help='串口，例如 COM9')
+    ap.add_argument('--auto', action='store_true', help='自动找 CP210x 串口；找不到则回放样例')
     ap.add_argument('--replay', action='store_true', help='回放模式')
     ap.add_argument('--selftest', action='store_true', help='无界面自检')
     args = ap.parse_args()
     if args.selftest or (args.file and not args.replay):
         sys.exit(selftest(args.file))
+    if args.auto:
+        port = autodetect_port()
+        if port:
+            print('自动检测到 CP210x 串口:', port)
+            run_gui(port=port, replay=None)
+        else:
+            print('未检测到 CP210x 串口，改为离线回放样例数据')
+            sample = Path(__file__).resolve().parent.parent / 'captures' / 'serial_final_check.bin'
+            if sample.exists():
+                run_gui(port=None, replay=sample.read_bytes())
+            else:
+                print('样例数据不存在:', sample)
+        sys.exit(0)
     data = open(args.file, 'rb').read() if args.file else None
     run_gui(port=args.port, replay=data)
